@@ -17,7 +17,9 @@
       --lilac-soft: rgba(188, 129, 197, 0.14);
       --sage: #8d9371;
       --sage-dark: #5E6447;
-      --sage-soft: rgba(141, 147, 113, 0.15);
+      --sage-soft: rgba(141, 147, 113, 0.16);
+      --whatsapp-green: #258A52;
+      --whatsapp-soft: rgba(37, 138, 82, 0.12);
       --text-main: #433D45;
       --text-muted: #766F79;
       --border-line: rgba(141, 147, 113, 0.35);
@@ -50,7 +52,6 @@
       border: 1px solid rgba(188, 129, 197, 0.25);
     }
 
-    /* Imagem original do Canva em alta qualidade */
     .invite-art-container {
       width: 100%;
       background-color: var(--bg-card);
@@ -68,28 +69,48 @@
       background-color: var(--bg-card);
     }
 
-    .maps-bar {
-      text-align: center;
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 18px;
     }
 
-    .maps-link {
+    .action-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .action-pill:active {
+      transform: scale(0.98);
+    }
+
+    .maps-link {
       background-color: var(--sage-soft);
       color: var(--sage-dark);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      transition: background-color 0.2s ease;
     }
 
     .maps-link:hover {
       background-color: rgba(141, 147, 113, 0.26);
+    }
+
+    .wa-link {
+      background-color: var(--whatsapp-soft);
+      color: var(--whatsapp-green);
+    }
+
+    .wa-link:hover {
+      background-color: rgba(37, 138, 82, 0.2);
     }
 
     /* Cartão de RSVP */
@@ -116,6 +137,19 @@
       color: var(--text-muted);
       text-align: center;
       margin-bottom: 16px;
+    }
+
+    .test-badge {
+      display: none;
+      background-color: #FFF4E5;
+      color: #8A5300;
+      border: 1px solid #F5D099;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
     }
 
     /* Busca (fallback caso abra sem ?f=) */
@@ -309,7 +343,7 @@
       cursor: not-allowed;
     }
 
-    /* Tela de Sucesso */
+    /* Tela de Sucesso / Já Respondido */
     .success-box {
       display: none;
       text-align: center;
@@ -350,13 +384,34 @@
       border-radius: 10px;
       margin: 12px 0 14px;
       border: 1px solid var(--border-line);
+      line-height: 1.65;
+    }
+
+    .locked-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .reset-test-btn {
+      display: none;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px dashed #B98E4B;
+      background-color: #FFF9EF;
+      color: #8A5300;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
   <main class="invitation-wrapper">
-    <!-- Sua arte original do Canva com as flores e folhas em aquarela -->
+    <!-- Arte original do Canva -->
     <div class="invite-art-container">
       <img
         src="https://raw.githubusercontent.com/isadora-mariah/conceicao-90anos/main/convite.jpg"
@@ -366,19 +421,31 @@
     </div>
 
     <div class="action-area">
-      <div class="maps-bar">
+      <div class="location-actions">
         <a
-          class="maps-link"
+          class="action-pill maps-link"
           href="https://www.google.com/maps/search/?api=1&query=Rua+Charles+Lamp+120"
           target="_blank"
           rel="noopener noreferrer"
         >
-          📍 Ver endereço no Google Maps
+          📍 Ver no Google Maps
+        </a>
+
+        <a
+          class="action-pill wa-link"
+          id="waSaveTop"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📲 Salvar endereço no WhatsApp
         </a>
       </div>
 
       <section class="rsvp-section">
-        <h3 class="rsvp-heading">Confirme sua Presença</h3>
+        <div class="test-badge" id="testBadge">MODO DE TESTE • Simulação de convite</div>
+
+        <h3 class="rsvp-heading" id="rsvpHeading">Confirme sua Presença</h3>
         <p class="rsvp-helper" id="rsvpHelper">Selecione abaixo quem irá comparecer:</p>
 
         <!-- Busca (aparece apenas se o link for aberto sem ?f=) -->
@@ -407,13 +474,29 @@
           <button type="button" class="submit-btn" id="submitBtn">Confirmar Resposta</button>
         </div>
 
-        <!-- Tela de Confirmação -->
+        <!-- Tela de Confirmação / Resposta Bloqueada -->
         <div class="success-box" id="successBox">
           <div class="success-icon">✓</div>
-          <h4 class="success-title">Presença Registrada!</h4>
-          <p style="font-size: 0.84rem; color: var(--text-muted);">Obrigado por confirmar. Já anotamos tudo para os 90 anos da Conceição:</p>
+          <h4 class="success-title" id="successTitle">Presença Registrada!</h4>
+          <p style="font-size: 0.84rem; color: var(--text-muted);" id="successSubtitle">
+            Obrigado por confirmar. Já anotamos tudo para os 90 anos da Conceição:
+          </p>
           <div class="success-summary" id="successSummary"></div>
-          <button type="button" class="change-family-btn" id="resetAllBtn">Alterar resposta</button>
+          <a
+            class="action-pill wa-link"
+            id="waSaveBottom"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📲 Salvar data e endereço no meu WhatsApp
+          </a>
+          <p class="locked-note">
+            Esta confirmação já foi enviada. Caso precise fazer alguma alteração, fale diretamente com a organização.
+          </p>
+          <button type="button" class="reset-test-btn" id="resetTestBtn">
+            Limpar este teste (fazer novamente)
+          </button>
         </div>
       </section>
     </div>
@@ -439,13 +522,33 @@
       { code: "16", id: "Núcleo 16 - Ádina e Paulo Grecco", members: ["Ádina", "Paulo Grecco"] },
       { code: "17", id: "Núcleo 17 - Elaine e Marcelo",     members: ["Elaine", "Marcelo"] },
       { code: "18", id: "Núcleo 18 - Binho e Shaula",       members: ["Binho", "Shaula"] },
-      { code: "19", id: "Núcleo 19 - Mariangela",           members: ["Mariangela"] }
+      { code: "19", id: "Núcleo 19 - Mariangela",           members: ["Mariangela"] },
+
+      // 5 Núcleos de Teste (?f=teste1 até ?f=teste5)
+      { code: "teste1", isTest: true, id: "TESTE 01 - Convidado A e B",      members: ["Convidado Teste A", "Convidado Teste B"] },
+      { code: "teste2", isTest: true, id: "TESTE 02 - Família Teste 3",      members: ["Ana Teste", "Bruno Teste", "Clara Teste"] },
+      { code: "teste3", isTest: true, id: "TESTE 03 - Individual Teste",     members: ["Carlos Teste"] },
+      { code: "teste4", isTest: true, id: "TESTE 04 - Casal Teste",          members: ["Diana Teste", "Eduardo Teste"] },
+      { code: "teste5", isTest: true, id: "TESTE 05 - Família Teste 4",      members: ["Fernanda Teste", "Gabriel Teste", "Helena Teste", "Igor Teste"] }
     ];
 
     const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfiAtCqCrl4_XZd7l68HT0oiQz1NtdP6NOKfU_jpgL5Pt415A/formResponse";
     const ENTRY_NUCLEO = "entry.1028276613";
     const ENTRY_SIM    = "entry.247561892";
     const ENTRY_NAO    = "entry.1146580259";
+    const STORAGE_PREFIX = "conceicao90_rsvp_v1_";
+
+    const WA_EVENT_TEXT = encodeURIComponent(
+      "🎉 *Aniversário de 90 Anos • Conceição*\n" +
+      "📅 *Data:* Sábado, 09 de Janeiro de 2027\n" +
+      "⏰ *Horário:* Às 16h\n" +
+      "📍 *Local:* Rua Charles Lamp, 120 – Salão de Festas\n" +
+      "🗺️ *Como chegar:* https://www.google.com/maps/search/?api=1&query=Rua+Charles+Lamp+120"
+    );
+    const WA_URL = `https://api.whatsapp.com/send?text=${WA_EVENT_TEXT}`;
+
+    document.getElementById("waSaveTop").href = WA_URL;
+    document.getElementById("waSaveBottom").href = WA_URL;
 
     const searchInput = document.getElementById("guestSearch");
     const suggestionsList = document.getElementById("suggestionsList");
@@ -456,9 +559,13 @@
     const submitBtn = document.getElementById("submitBtn");
     const errorMsg = document.getElementById("errorMsg");
     const successBox = document.getElementById("successBox");
+    const successTitle = document.getElementById("successTitle");
+    const successSubtitle = document.getElementById("successSubtitle");
     const successSummary = document.getElementById("successSummary");
-    const resetAllBtn = document.getElementById("resetAllBtn");
+    const rsvpHeading = document.getElementById("rsvpHeading");
     const rsvpHelper = document.getElementById("rsvpHelper");
+    const testBadge = document.getElementById("testBadge");
+    const resetTestBtn = document.getElementById("resetTestBtn");
 
     let selectedFamily = null;
     let responses = {};
@@ -468,15 +575,63 @@
       return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
-    // Verifica se o link veio personalizado com ?f=1, ?f=2, etc.
+    function getSavedSubmission(code) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + code);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSubmission(code, data) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + code, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function clearSubmission(code) {
+      try {
+        localStorage.removeItem(STORAGE_PREFIX + code);
+      } catch (e) {}
+    }
+
+    function showAlreadySubmitted(fam, savedData, isFreshSubmission) {
+      searchContainer.style.display = "none";
+      familyCard.classList.remove("active");
+      rsvpHeading.style.display = "none";
+      rsvpHelper.style.display = "none";
+      testBadge.style.display = fam.isTest ? "block" : "none";
+      resetTestBtn.style.display = fam.isTest ? "inline-block" : "none";
+
+      successTitle.textContent = isFreshSubmission
+        ? "Presença Registrada!"
+        : "Confirmação Já Enviada";
+
+      successSubtitle.textContent = isFreshSubmission
+        ? "Obrigado por confirmar. Já anotamos tudo para os 90 anos da Conceição:"
+        : `Já recebemos a resposta do convite de ${fam.members.join(", ")}:`;
+
+      successSummary.innerHTML = `
+        <strong>Vão comparecer:</strong> ${savedData.sim}<br/>
+        <strong>Não vão comparecer:</strong> ${savedData.nao}
+      `;
+      successBox.classList.add("active");
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       const famCode = params.get("f");
       if (famCode) {
-        const found = FAMILIES.find(f => f.code === famCode.trim());
+        const found = FAMILIES.find(f => f.code.toLowerCase() === famCode.trim().toLowerCase());
         if (found) {
           lockedByUrl = true;
-          selectFamily(found);
+          const previous = getSavedSubmission(found.code);
+          if (previous) {
+            showAlreadySubmitted(found, previous, false);
+          } else {
+            selectFamily(found);
+          }
           return;
         }
       }
@@ -492,8 +647,9 @@
         return;
       }
 
+      // Na busca livre, oculta os núcleos de teste para nenhum convidado ver
       const matches = FAMILIES.filter(fam =>
-        fam.members.some(member => normalizeText(member).includes(query))
+        !fam.isTest && fam.members.some(member => normalizeText(member).includes(query))
       );
 
       if (matches.length === 0) {
@@ -505,11 +661,18 @@
       matches.forEach(fam => {
         const li = document.createElement("li");
         li.className = "suggestion-item";
+        const already = getSavedSubmission(fam.code);
         li.innerHTML = `
           <div class="suggestion-main">${fam.members.join(", ")}</div>
-          <div class="suggestion-sub">${fam.members.length === 1 ? "Convite individual" : `Convite familiar (${fam.members.length} pessoas)`}</div>
+          <div class="suggestion-sub">${already ? "✓ Resposta já enviada" : (fam.members.length === 1 ? "Convite individual" : `Convite familiar (${fam.members.length} pessoas)`)}</div>
         `;
-        li.addEventListener("click", () => selectFamily(fam));
+        li.addEventListener("click", () => {
+          if (already) {
+            showAlreadySubmitted(fam, already, false);
+          } else {
+            selectFamily(fam);
+          }
+        });
         suggestionsList.appendChild(li);
       });
 
@@ -521,8 +684,10 @@
       responses = {};
       errorMsg.style.display = "none";
 
+      testBadge.style.display = fam.isTest ? "block" : "none";
       searchContainer.style.display = "none";
       suggestionsList.classList.remove("active");
+      rsvpHeading.style.display = "block";
       rsvpHelper.style.display = "block";
       rsvpHelper.textContent = fam.members.length === 1
         ? "Toque abaixo para confirmar sua presença:"
@@ -584,19 +749,21 @@
       searchInput.focus();
     });
 
-    resetAllBtn.addEventListener("click", () => {
-      successBox.classList.remove("active");
-      if (lockedByUrl && selectedFamily) {
+    resetTestBtn.addEventListener("click", () => {
+      if (selectedFamily && selectedFamily.isTest) {
+        clearSubmission(selectedFamily.code);
+        successBox.classList.remove("active");
         selectFamily(selectedFamily);
-      } else {
-        searchContainer.style.display = "block";
-        rsvpHelper.textContent = "Digite seu nome abaixo para abrir seu convite:";
-        searchInput.value = "";
       }
     });
 
     submitBtn.addEventListener("click", async () => {
       if (!selectedFamily) return;
+
+      if (getSavedSubmission(selectedFamily.code)) {
+        showAlreadySubmitted(selectedFamily, getSavedSubmission(selectedFamily.code), false);
+        return;
+      }
 
       const allAnswered = selectedFamily.members.every(m => responses[m] === "Sim" || responses[m] === "Não");
       if (!allAnswered) {
@@ -626,13 +793,9 @@
           body: formData.toString()
         });
 
-        familyCard.classList.remove("active");
-        rsvpHelper.style.display = "none";
-        successSummary.innerHTML = `
-          <strong>Vão comparecer:</strong> ${simText}<br/>
-          <strong>Não vão comparecer:</strong> ${naoText}
-        `;
-        successBox.classList.add("active");
+        const record = { sim: simText, nao: naoText, timestamp: Date.now() };
+        saveSubmission(selectedFamily.code, record);
+        showAlreadySubmitted(selectedFamily, record, true);
       } catch (err) {
         alert("Erro de conexão. Tente novamente.");
       } finally {
