@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conceição — 90 Anos | Confirmação de Presença</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #EAE5DC;
+      --bg-card: #FAF7F2;
+      --purple-dark: #4A3452;
+      --lilac: #bc81c5;
+      --lilac-hover: #a66ab0;
+      --lilac-soft: rgba(188, 129, 197, 0.14);
+      --sage: #8d9371;
+      --sage-dark: #5E6447;
+      --sage-soft: rgba(141, 147, 113, 0.15);
+      --text-main: #433D45;
+      --text-muted: #766F79;
+      --border-line: rgba(141, 147, 113, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 48px;
+      line-height: 1.5;
+    }
+
+    .invitation-wrapper {
+      background-color: var(--bg-card);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(74, 52, 82, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(188, 129, 197, 0.25);
+    }
+
+    /* Imagem original do Canva em alta qualidade */
+    .invite-art-container {
+      width: 100%;
+      background-color: var(--bg-card);
+      position: relative;
+    }
+
+    .invite-art-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .action-area {
+      padding: 6px 22px 30px;
+      background-color: var(--bg-card);
+    }
+
+    .maps-bar {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--sage-soft);
+      color: var(--sage-dark);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background-color 0.2s ease;
+    }
+
+    .maps-link:hover {
+      background-color: rgba(141, 147, 113, 0.26);
+    }
+
+    /* Cartão de RSVP */
+    .rsvp-section {
+      background: #FFFFFF;
+      border: 1px solid rgba(188, 129, 197, 0.32);
+      border-radius: 14px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(74, 52, 82, 0.05);
+    }
+
+    .rsvp-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--purple-dark);
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-helper {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Busca (fallback caso abra sem ?f=) */
+    .search-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid rgba(141, 147, 113, 0.5);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--lilac);
+      box-shadow: 0 0 0 3px var(--lilac-soft);
+      background-color: #FFFFFF;
+    }
+
+    .suggestions-list {
+      list-style: none;
+      border: 1px solid rgba(141, 147, 113, 0.35);
+      border-radius: 10px;
+      background: #FFFFFF;
+      max-height: 210px;
+      overflow-y: auto;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .suggestions-list.active {
+      display: block;
+    }
+
+    .suggestion-item {
+      padding: 11px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #F3EFEA;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background-color: var(--lilac-soft);
+    }
+
+    .suggestion-main {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--purple-dark);
+    }
+
+    .suggestion-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .no-results {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Card do Núcleo */
+    .family-card {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .family-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .family-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #F0ECE6;
+    }
+
+    .family-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage-dark);
+    }
+
+    .change-family-btn {
+      background: none;
+      border: none;
+      color: var(--lilac);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background-color: var(--bg-card);
+      border-radius: 10px;
+      margin-bottom: 9px;
+      border: 1px solid rgba(141, 147, 113, 0.22);
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--purple-dark);
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .choice-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #D8D2CA;
+      background-color: #FFFFFF;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn.yes.selected {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.no.selected {
+      background-color: var(--lilac);
+      border-color: var(--lilac);
+      color: #FFFFFF;
+    }
+
+    .error-msg {
+      color: #B84A58;
+      font-size: 0.8rem;
+      text-align: center;
+      margin: 8px 0;
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--lilac);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(188, 129, 197, 0.35);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--lilac-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Tela de Sucesso */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 10px 4px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success-box.active {
+      display: block;
+    }
+
+    .success-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--sage-soft);
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .success-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+    }
+
+    .success-summary {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0 14px;
+      border: 1px solid var(--border-line);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-wrapper">
+    <!-- Sua arte original do Canva com as flores e folhas em aquarela -->
+    <div class="invite-art-container">
+      <img
+        src="convite.jpg"
+        alt="Convite Conceição 90 Anos - Sábado, 09 de Janeiro de 2027 às 16h - Rua Charles Lamp, 120"
+        class="invite-art-img"
+      />
+    </div>
+
+    <div class="action-area">
+      <div class="maps-bar">
+        <a
+          class="maps-link"
+          href="https://www.google.com/maps/search/?api=1&query=Rua+Charles+Lamp+120"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📍 Ver endereço no Google Maps
+        </a>
+      </div>
+
+      <section class="rsvp-section">
+        <h3 class="rsvp-heading">Confirme sua Presença</h3>
+        <p class="rsvp-helper" id="rsvpHelper">Selecione abaixo quem irá comparecer:</p>
+
+        <!-- Busca (aparece apenas se o link for aberto sem ?f=) -->
+        <div id="searchContainer">
+          <input
+            type="text"
+            id="guestSearch"
+            class="search-input"
+            placeholder="Digite seu nome para buscar..."
+            autocomplete="off"
+          />
+          <ul class="suggestions-list" id="suggestionsList"></ul>
+        </div>
+
+        <!-- Cartão da Família -->
+        <div class="family-card" id="familyCard">
+          <div class="family-header">
+            <span class="family-label" id="familyLabel">Seu convite</span>
+            <button type="button" class="change-family-btn" id="changeFamilyBtn">Buscar outro nome</button>
+          </div>
+
+          <div id="membersContainer"></div>
+
+          <p class="error-msg" id="errorMsg">Por favor, marque "Vou" ou "Não vou" para todos os nomes.</p>
+
+          <button type="button" class="submit-btn" id="submitBtn">Confirmar Resposta</button>
+        </div>
+
+        <!-- Tela de Confirmação -->
+        <div class="success-box" id="successBox">
+          <div class="success-icon">✓</div>
+          <h4 class="success-title">Presença Registrada!</h4>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">Obrigado por confirmar. Já anotamos tudo para os 90 anos da Conceição:</p>
+          <div class="success-summary" id="successSummary"></div>
+          <button type="button" class="change-family-btn" id="resetAllBtn">Alterar resposta</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const FAMILIES = [
+      { code: "1",  id: "Núcleo 01 - Raquel e Conceição",   members: ["Raquel", "Conceição"] },
+      { code: "2",  id: "Núcleo 02 - Roseli e Heraldo",     members: ["Roseli", "Heraldo"] },
+      { code: "3",  id: "Núcleo 03 - Renato e Vera",        members: ["Renato", "Vera", "Enzo", "Lorenzo"] },
+      { code: "4",  id: "Núcleo 04 - Rúbia e Vilmair",      members: ["Rúbia", "Vilmair", "João", "Eloíse", "Manuela"] },
+      { code: "5",  id: "Núcleo 05 - Robson",               members: ["Robson"] },
+      { code: "6",  id: "Núcleo 06 - Thamyrys e Daniel",    members: ["Thamyrys", "Daniel"] },
+      { code: "7",  id: "Núcleo 07 - Nádia e Paulo Reis",   members: ["Nádia", "Paulo Reis"] },
+      { code: "8",  id: "Núcleo 08 - Tuane e Heloisa",      members: ["Tuane", "Heloisa"] },
+      { code: "9",  id: "Núcleo 09 - Isadora e Mayda",      members: ["Isadora", "Mayda"] },
+      { code: "10", id: "Núcleo 10 - Calebi e Hadja",       members: ["Calebi", "Hadja"] },
+      { code: "11", id: "Núcleo 11 - Lígia",                members: ["Lígia"] },
+      { code: "12", id: "Núcleo 12 - Talita",               members: ["Talita"] },
+      { code: "13", id: "Núcleo 13 - Rosana",               members: ["Rosana"] },
+      { code: "14", id: "Núcleo 14 - Joel",                 members: ["Joel"] },
+      { code: "15", id: "Núcleo 15 - Eduardo",              members: ["Eduardo"] },
+      { code: "16", id: "Núcleo 16 - Ádina e Paulo Grecco", members: ["Ádina", "Paulo Grecco"] },
+      { code: "17", id: "Núcleo 17 - Elaine e Marcelo",     members: ["Elaine", "Marcelo"] },
+      { code: "18", id: "Núcleo 18 - Binho e Shaula",       members: ["Binho", "Shaula"] },
+      { code: "19", id: "Núcleo 19 - Mariangela",           members: ["Mariangela"] }
+    ];
+
+    const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfiAtCqCrl4_XZd7l68HT0oiQz1NtdP6NOKfU_jpgL5Pt415A/formResponse";
+    const ENTRY_NUCLEO = "entry.1028276613";
+    const ENTRY_SIM    = "entry.247561892";
+    const ENTRY_NAO    = "entry.1146580259";
+
+    const searchInput = document.getElementById("guestSearch");
+    const suggestionsList = document.getElementById("suggestionsList");
+    const searchContainer = document.getElementById("searchContainer");
+    const familyCard = document.getElementById("familyCard");
+    const membersContainer = document.getElementById("membersContainer");
+    const changeFamilyBtn = document.getElementById("changeFamilyBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const successBox = document.getElementById("successBox");
+    const successSummary = document.getElementById("successSummary");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const rsvpHelper = document.getElementById("rsvpHelper");
+
+    let selectedFamily = null;
+    let responses = {};
+    let lockedByUrl = false;
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    // Verifica se o link veio personalizado com ?f=1, ?f=2, etc.
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const famCode = params.get("f");
+      if (famCode) {
+        const found = FAMILIES.find(f => f.code === famCode.trim());
+        if (found) {
+          lockedByUrl = true;
+          selectFamily(found);
+          return;
+        }
+      }
+      rsvpHelper.textContent = "Digite seu nome abaixo para abrir seu convite:";
+    });
+
+    searchInput.addEventListener("input", () => {
+      const query = normalizeText(searchInput.value);
+      suggestionsList.innerHTML = "";
+
+      if (query.length < 2) {
+        suggestionsList.classList.remove("active");
+        return;
+      }
+
+      const matches = FAMILIES.filter(fam =>
+        fam.members.some(member => normalizeText(member).includes(query))
+      );
+
+      if (matches.length === 0) {
+        suggestionsList.innerHTML = `<li class="no-results">Nome não encontrado.</li>`;
+        suggestionsList.classList.add("active");
+        return;
+      }
+
+      matches.forEach(fam => {
+        const li = document.createElement("li");
+        li.className = "suggestion-item";
+        li.innerHTML = `
+          <div class="suggestion-main">${fam.members.join(", ")}</div>
+          <div class="suggestion-sub">${fam.members.length === 1 ? "Convite individual" : `Convite familiar (${fam.members.length} pessoas)`}</div>
+        `;
+        li.addEventListener("click", () => selectFamily(fam));
+        suggestionsList.appendChild(li);
+      });
+
+      suggestionsList.classList.add("active");
+    });
+
+    function selectFamily(fam) {
+      selectedFamily = fam;
+      responses = {};
+      errorMsg.style.display = "none";
+
+      searchContainer.style.display = "none";
+      suggestionsList.classList.remove("active");
+      rsvpHelper.style.display = "block";
+      rsvpHelper.textContent = fam.members.length === 1
+        ? "Toque abaixo para confirmar sua presença:"
+        : "Toque em Vou ou Não vou ao lado de cada nome:";
+
+      changeFamilyBtn.style.display = lockedByUrl ? "none" : "inline";
+      membersContainer.innerHTML = "";
+
+      fam.members.forEach(member => {
+        const row = document.createElement("div");
+        row.className = "member-row";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "member-name";
+        nameSpan.textContent = member;
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "toggle-group";
+
+        const yesBtn = document.createElement("button");
+        yesBtn.type = "button";
+        yesBtn.className = "choice-btn yes";
+        yesBtn.textContent = "Vou";
+
+        const noBtn = document.createElement("button");
+        noBtn.type = "button";
+        noBtn.className = "choice-btn no";
+        noBtn.textContent = "Não vou";
+
+        yesBtn.addEventListener("click", () => {
+          responses[member] = "Sim";
+          yesBtn.classList.add("selected");
+          noBtn.classList.remove("selected");
+          errorMsg.style.display = "none";
+        });
+
+        noBtn.addEventListener("click", () => {
+          responses[member] = "Não";
+          noBtn.classList.add("selected");
+          yesBtn.classList.remove("selected");
+          errorMsg.style.display = "none";
+        });
+
+        btnGroup.appendChild(yesBtn);
+        btnGroup.appendChild(noBtn);
+        row.appendChild(nameSpan);
+        row.appendChild(btnGroup);
+        membersContainer.appendChild(row);
+      });
+
+      familyCard.classList.add("active");
+    }
+
+    changeFamilyBtn.addEventListener("click", () => {
+      familyCard.classList.remove("active");
+      searchContainer.style.display = "block";
+      rsvpHelper.textContent = "Digite seu nome abaixo para abrir seu convite:";
+      searchInput.value = "";
+      searchInput.focus();
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      successBox.classList.remove("active");
+      if (lockedByUrl && selectedFamily) {
+        selectFamily(selectedFamily);
+      } else {
+        searchContainer.style.display = "block";
+        rsvpHelper.textContent = "Digite seu nome abaixo para abrir seu convite:";
+        searchInput.value = "";
+      }
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      if (!selectedFamily) return;
+
+      const allAnswered = selectedFamily.members.every(m => responses[m] === "Sim" || responses[m] === "Não");
+      if (!allAnswered) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      const going = selectedFamily.members.filter(m => responses[m] === "Sim");
+      const notGoing = selectedFamily.members.filter(m => responses[m] === "Não");
+
+      const simText = going.length > 0 ? going.join(", ") : "Ninguém";
+      const naoText = notGoing.length > 0 ? notGoing.join(", ") : "Ninguém";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      const formData = new URLSearchParams();
+      formData.append(ENTRY_NUCLEO, selectedFamily.id);
+      formData.append(ENTRY_SIM, simText);
+      formData.append(ENTRY_NAO, naoText);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        });
+
+        familyCard.classList.remove("active");
+        rsvpHelper.style.display = "none";
+        successSummary.innerHTML = `
+          <strong>Vão comparecer:</strong> ${simText}<br/>
+          <strong>Não vão comparecer:</strong> ${naoText}
+        `;
+        successBox.classList.add("active");
+      } catch (err) {
+        alert("Erro de conexão. Tente novamente.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirmar Resposta";
+      }
+    });
+  </script>
+</body>
+</html>
